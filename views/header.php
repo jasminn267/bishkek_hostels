@@ -5,6 +5,13 @@ declare(strict_types=1);
 $owner = current_account('owner');
 $guest = current_account('user');
 $admin = current_account('admin');
+$here = basename($_SERVER['SCRIPT_NAME']);
+
+/** Пометка текущей страницы: нужна для подсветки и для скринридера. */
+function nav_current(string $file, string $here): string
+{
+    return $file === $here ? ' aria-current="page"' : '';
+}
 ?>
 <!doctype html>
 <html lang="<?= e(current_lang()) ?>">
@@ -12,17 +19,21 @@ $admin = current_account('admin');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(($pageTitle ?? '') !== '' ? $pageTitle . ' — ' : '') . e(t('site_name')) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
 </head>
 <body>
+<a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
 <header class="top">
     <a class="brand" href="<?= e(url('index.php')) ?>"><?= e(t('site_name')) ?></a>
     <nav class="nav">
-        <a href="<?= e(url('search.php')) ?>"><?= e(t('nav_search')) ?></a>
+        <a href="<?= e(url('search.php')) ?>"<?= nav_current('search.php', $here) ?>><?= e(t('nav_search')) ?></a>
         <?php if ($owner): ?>
-            <a href="<?= e(url('dashboard.php')) ?>"><?= e(t('nav_dashboard')) ?></a>
-            <a href="<?= e(url('hostels.php')) ?>"><?= e(t('nav_hostels')) ?></a>
-            <a href="<?= e(url('profile.php')) ?>"><?= e(t('nav_profile')) ?></a>
+            <a href="<?= e(url('dashboard.php')) ?>"<?= nav_current('dashboard.php', $here) ?>><?= e(t('nav_dashboard')) ?></a>
+            <a href="<?= e(url('hostels.php')) ?>"<?= nav_current('hostels.php', $here) ?>><?= e(t('nav_hostels')) ?></a>
+            <a href="<?= e(url('profile.php')) ?>"<?= nav_current('profile.php', $here) ?>><?= e(t('nav_profile')) ?></a>
             <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
                 <?= csrf_field() ?>
                 <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
@@ -34,9 +45,9 @@ $admin = current_account('admin');
                 <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
             </form>
         <?php elseif ($guest): ?>
-            <a href="<?= e(url('bookings.php')) ?>"><?= e(t('nav_bookings')) ?></a>
-            <a href="<?= e(url('favorites.php')) ?>"><?= e(t('nav_favorites')) ?></a>
-            <a href="<?= e(url('account.php')) ?>"><?= e(t('nav_account')) ?></a>
+            <a href="<?= e(url('bookings.php')) ?>"<?= nav_current('bookings.php', $here) ?>><?= e(t('nav_bookings')) ?></a>
+            <a href="<?= e(url('favorites.php')) ?>"<?= nav_current('favorites.php', $here) ?>><?= e(t('nav_favorites')) ?></a>
+            <a href="<?= e(url('account.php')) ?>"<?= nav_current('account.php', $here) ?>><?= e(t('nav_account')) ?></a>
             <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
                 <?= csrf_field() ?>
                 <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
@@ -55,7 +66,7 @@ $admin = current_account('admin');
         </form>
     </nav>
 </header>
-<main class="container">
+<main class="container" id="main">
     <?php foreach (take_flashes() as $f): ?>
         <div class="flash <?= e($f['type']) ?>"><?= e($f['message']) ?></div>
     <?php endforeach; ?>
