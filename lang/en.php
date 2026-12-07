@@ -350,4 +350,3 @@ return [
     'hero_search_btn'          => 'Find beds',
     'from_center_short'        => 'from the centre',
 ];
-

@@ -20,7 +20,7 @@ $datesOk  = $checkIn !== '' && $checkOut !== '' && check_dates($checkIn, $checkO
 $rooms    = $datesOk ? hostel_rooms_for_dates($hostelId, $checkIn, $checkOut) : [];
 
 $settings = hostel_settings($hostelId);
-$photos   = hostel_photos($hostelId);
+$photos   = hostel_photos($hostelId, true);   // скрытые по жалобе не показываем
 $guest    = current_account('user');
 $isFav    = $guest ? is_favorite((int) $guest['id'], $hostelId) : false;
 
@@ -84,37 +84,29 @@ require __DIR__ . '/../views/header.php';
     </form>
 <?php endif; ?>
 
-<div class="card">
-    <h2><?= e(t('rating_title')) ?></h2>
-    <?php if ($rating['overall'] === null): ?>
-        <p class="hint"><?= e(t('rating_none')) ?></p>
-    <?php else: ?>
-        <p><strong style="font-size:1.6em"><?= e(number_format($rating['overall'], 1, '.', '')) ?></strong> / 10
-           · <?= e(t('rating_count')) ?>: <?= (int) $rating['reviews'] ?></p>
-        <?php foreach (REVIEW_PARAMS as $param): ?>
-            <?php if (isset($rating['by_param'][$param])): ?>
-                <p class="hint"><?= e(t('review_param_' . $param)) ?>: <?= e(number_format($rating['by_param'][$param], 1, '.', '')) ?></p>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    <?php endif; ?>
+<?php require __DIR__ . '/../views/rating_block.php'; ?>
 
-    <h2 style="margin-top:16px"><?= e(t('reviews_title')) ?></h2>
+<section class="card">
+    <h2><?= e(t('reviews_title')) ?></h2>
     <?php if ($reviews === []): ?>
         <p class="hint"><?= e(t('reviews_empty')) ?></p>
     <?php endif; ?>
     <?php foreach ($reviews as $rv): ?>
-        <div style="border-top:1px solid #ddd;padding:10px 0">
-            <p><strong><?= e($rv['author']) ?></strong> · <?= e(number_format((float) $rv['overall'], 1, '.', '')) ?> / 10 ·
-               <span class="hint"><?= e(substr((string) $rv['created_at'], 0, 10)) ?></span></p>
+        <article class="review">
+            <div class="review-head">
+                <strong><?= e($rv['author']) ?></strong>
+                <span class="hint"><?= e(substr((string) $rv['created_at'], 0, 10)) ?></span>
+                <span class="rating-chip"><?= e(number_format((float) $rv['overall'], 1, '.', '')) ?><small><?= e(t('rating_of_ten')) ?></small></span>
+            </div>
             <?php if ($rv['comment']): ?><p><?= nl2br(e($rv['comment'])) ?></p><?php endif; ?>
             <?php if (!empty($rv['owner_reply'])): ?>
-                <p style="margin-left:16px;padding-left:12px;border-left:3px solid #ddd">
+                <p class="owner-reply">
                     <strong><?= e(t('owner_reply_title')) ?>:</strong><br><?= nl2br(e($rv['owner_reply'])) ?>
                 </p>
             <?php endif; ?>
-        </div>
+        </article>
     <?php endforeach; ?>
-</div>
+</section>
 
 <div class="card">
     <h2><?= e(t('hostel_free_title')) ?></h2>

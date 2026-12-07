@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/hostels.php';
+require_once __DIR__ . '/../src/complaints.php';
 require_once __DIR__ . '/../src/reviews.php';
 start_session();
 
@@ -42,6 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $isEdit = $hostel !== null;
 $photos = $isEdit ? hostel_photos((int) $hostel['id']) : [];
+// Фото, скрытые администратором по жалобе гостя
+$hiddenPhotos = $isEdit ? hidden_photos_for_owner((int) $hostel['id']) : [];
 $rating = $isEdit ? hostel_rating((int) $hostel['id']) : null;
 
 $pageTitle = $isEdit ? t('hostel_edit_title') : t('hostel_new_title');
@@ -52,7 +55,8 @@ require __DIR__ . '/../views/header.php';
 <?php if ($isEdit): ?>
     <p><a class="btn secondary" href="<?= e(url('hostel_rooms.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('rooms_title')) ?></a>
         <a class="btn secondary" href="<?= e(url('owner_bookings.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('owner_bookings_title')) ?></a>
-        <a class="btn secondary" href="<?= e(url('owner_reviews.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('owner_reviews_btn')) ?></a></p>
+        <a class="btn secondary" href="<?= e(url('owner_reviews.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('owner_reviews_btn')) ?></a>
+        <a class="btn secondary" href="<?= e(url('owner_reports.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('report_btn')) ?></a></p>
 <?php endif; ?>
 
 <?php if ($isEdit): ?>
@@ -146,9 +150,16 @@ require __DIR__ . '/../views/header.php';
         <?php else: ?>
             <div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
                 <?php foreach ($photos as $p): ?>
-                    <div>
+                    <div class="<?= (int) $p['is_hidden'] === 1 ? 'photo-hidden' : '' ?>">
                         <img src="<?= e(photo_url($p['file_path'])) ?>" alt=""
                              style="width:100%;height:140px;object-fit:cover;border-radius:6px">
+                        <?php if ((int) $p['is_hidden'] === 1): ?>
+                            <p class="hint"><?= e(t('photo_hidden_note')) ?>
+                                <?php if (!empty($hiddenPhotos[(int) $p['id']])): ?>
+                                    <br><?= e($hiddenPhotos[(int) $p['id']]) ?>
+                                <?php endif; ?>
+                            </p>
+                        <?php endif; ?>
                         <form method="post" action="<?= e(url('hostel_photo_delete.php')) ?>" class="inline">
                             <?= csrf_field() ?>
                             <input type="hidden" name="hostel_id" value="<?= (int) $hostel['id'] ?>">

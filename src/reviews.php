@@ -92,7 +92,15 @@ function owner_stay_checkout(int $ownerId, int $stayId): ?string
     if (!$stmt->fetch()) {
         return 'error_not_found';
     }
-    db()->prepare("UPDATE stays SET status = 'closed' WHERE id = ?")->execute([$stayId]);
+    // В базе стоит проверка check_out > check_in, поэтому минимум — день после заезда
+    $stmt = db()->prepare('SELECT check_in FROM stays WHERE id = ?');
+    $stmt->execute([$stayId]);
+    $checkIn = (string) $stmt->fetch()['check_in'];
+    $today   = date('Y-m-d');
+    $minOut  = date('Y-m-d', strtotime($checkIn . ' +1 day'));
+
+    db()->prepare("UPDATE stays SET status = 'closed', check_out = ? WHERE id = ?")
+        ->execute([$today > $minOut ? $today : $minOut, $stayId]);
     return null;
 }
 

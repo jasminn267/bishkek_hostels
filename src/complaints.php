@@ -51,11 +51,17 @@ function admin_open_photo_reports(): array
 
 /**
  * Решение администратора по жалобе:
- * remove  — фото удаляется вместе с файлом; связанные жалобы удаляются каскадно;
- * dismiss — фото остаётся, жалоба закрывается с комментарием.
+ * hide    — фото скрывается от гостей, файл и запись остаются у владельца;
+ * dismiss — фото остаётся как есть.
+ * В обоих случаях все открытые жалобы на это фото закрываются с комментарием,
+ * поэтому история решений администратора не теряется.
  */
 function resolve_photo_report(int $reportId, string $decision, string $comment): bool
 {
+    if (!in_array($decision, ['hide', 'dismiss'], true)) {
+        return false;
+    }
+
     $pdo = db();
     $stmt = $pdo->prepare("SELECT photo_id FROM photo_reports WHERE id = ? AND status = 'open'");
     $stmt->execute([$reportId]);
@@ -63,28 +69,66 @@ function resolve_photo_report(int $reportId, string $decision, string $comment):
     if (!$report) {
         return false;
     }
+    $photoId = (int) $report['photo_id'];
+    $hide = $decision === 'hide';
 
-    if ($decision === 'remove') {
-        $photoId = (int) $report['photo_id'];
-        $stmt = $pdo->prepare('SELECT file_path FROM hostel_photos WHERE id = ?');
-        $stmt->execute([$photoId]);
-        $photo = $stmt->fetch();
-        if (!$photo) {
-            return false;
-        }
+    $pdo->beginTransaction();
+    try {
+        $pdo->prepare("
+            UPDATE photo_reports
+            SET status = 'resolved', admin_action = ?, admin_decision = ?, resolved_at = ?
+            WHERE photo_id = ? AND status = 'open'
+        ")->execute([
+            $hide ? 'hidden' : 'kept',
+            $comment !== '' ? $comment : null,
+            date('Y-m-d H:i:s'),
+            $photoId,
+        ]);
 
-        $pdo->prepare('DELETE FROM hostel_photos WHERE id = ?')->execute([$photoId]);
-        $path = $GLOBALS['APP_CONFIG']['upload_dir'] . '/' . $photo['file_path'];
-        if (is_file($path)) {
-            unlink($path);
-        }
+        $pdo->prepare('UPDATE hostel_photos SET is_hidden = ? WHERE id = ?')
+            ->execute([$hide ? 1 : 0, $photoId]);
+
+        $pdo->commit();
         return true;
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
     }
+}
 
-    if ($decision === 'dismiss') {
-        return $pdo->prepare("UPDATE photo_reports SET status = 'resolved', admin_decision = ? WHERE id = ?")
-            ->execute([$comment !== '' ? $comment : null, $reportId]);
+/** Закрытые жалобы: что решил администратор и когда. */
+function admin_resolved_photo_reports(int $limit = 20): array
+{
+    $limit = max(1, min(100, $limit));
+    $sql = "SELECT pr.id, pr.reason, pr.admin_decision, pr.admin_action, pr.resolved_at,
+                   hp.file_path, hp.is_hidden, h.name AS hostel_name, u.full_name AS reporter_name
+            FROM photo_reports pr
+            JOIN hostel_photos hp ON hp.id = pr.photo_id
+            JOIN hostels h ON h.id = hp.hostel_id
+            JOIN users u ON u.id = pr.reporter_user_id
+            WHERE pr.status = 'resolved'
+            ORDER BY pr.resolved_at DESC, pr.id DESC
+            LIMIT " . $limit;
+    return db()->query($sql)->fetchAll();
+}
+
+/** Скрытые по жалобе фото хостела с комментарием администратора — для владельца. */
+function hidden_photos_for_owner(int $hostelId): array
+{
+    $stmt = db()->prepare("
+        SELECT hp.id,
+               (SELECT pr.admin_decision FROM photo_reports pr
+                 WHERE pr.photo_id = hp.id AND pr.status = 'resolved'
+                 ORDER BY pr.resolved_at DESC LIMIT 1) AS admin_decision
+        FROM hostel_photos hp
+        WHERE hp.hostel_id = ? AND hp.is_hidden = 1
+    ");
+    $stmt->execute([$hostelId]);
+    $out = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $out[(int) $row['id']] = $row['admin_decision'];
     }
-
-    return false;
+    return $out;
 }

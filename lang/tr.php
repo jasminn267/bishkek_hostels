@@ -350,4 +350,3 @@ return [
     'hero_search_btn'          => 'Yatak bul',
     'from_center_short'        => 'merkezden',
 ];
-

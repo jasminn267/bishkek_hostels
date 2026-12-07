@@ -46,6 +46,7 @@ require __DIR__ . '/../views/header.php';
         </p>
         <a class="btn secondary" href="<?= e(url('hostel_edit.php?id=' . (int) $h['id'])) ?>"><?= e(t('hostel_edit_btn')) ?></a>
         <a class="btn secondary" href="<?= e(url('owner_reviews.php?hostel_id=' . (int) $h['id'])) ?>"><?= e(t('owner_reviews_btn')) ?></a>
+        <a class="btn secondary" href="<?= e(url('owner_reports.php?hostel_id=' . (int) $h['id'])) ?>"><?= e(t('report_btn')) ?></a>
     </div>
 <?php endforeach; ?>
 <?php require __DIR__ . '/../views/footer.php'; ?>

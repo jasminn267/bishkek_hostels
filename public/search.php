@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/search.php';
+require_once __DIR__ . '/../src/reviews.php';
 start_session();
 
 $q = $_GET;
@@ -124,23 +125,36 @@ require __DIR__ . '/../views/header.php';
 <?php endif; ?>
 
 <?php foreach ($results as $h): ?>
-    <div class="card">
-        <h2><?= e($h['name']) ?></h2>
-        <p class="hint">
-            <?= e($h['address']) ?> ·
-            <?= e(number_format($h['distance'], 1, '.', '')) ?> <?= e(t('search_km')) ?> ·
-            <?= e(t('search_from_price')) ?> <?= e(number_format($h['min_price'], 0, '.', ' ')) ?> <?= e(t('som')) ?>
-        </p>
+    <?php $rating = hostel_rating((int) $h['id']); ?>
+    <article class="card">
+        <div class="hcard-head">
+            <div>
+                <h2><?= e($h['name']) ?></h2>
+                <p class="hint">
+                    <?= e($h['address']) ?> &middot;
+                    <?= e(number_format($h['distance'], 1, '.', '')) ?> <?= e(t('search_km')) ?>
+                    <?= e(t('from_center_short')) ?>
+                </p>
+            </div>
+            <?php if ($rating['overall'] !== null): ?>
+                <span class="rating-chip"><?= e(number_format($rating['overall'], 1, '.', '')) ?><small><?= e(t('rating_of_ten')) ?></small></span>
+            <?php endif; ?>
+        </div>
+
         <?php foreach ($h['rooms'] as $r): ?>
-            <p>
-                <?= e(t('room_number')) ?> <?= e($r['number']) ?> ·
-                <?= e(t('type_' . $r['type'])) ?> ·
-                <?= e(t('gender_' . $r['gender'])) ?> ·
-                <?= e(number_format((float) $r['price_per_night'], 0, '.', ' ')) ?> <?= e(t('som')) ?> ·
-                <?= e(t('search_free')) ?>: <?= (int) $r['free'] ?>
-            </p>
+            <div class="room-row">
+                <span class="room-main">
+                    <?= e(t('room_number')) ?> <?= e($r['number']) ?>
+                    <span><?= e(t('type_' . $r['type'])) ?>, <?= e(t('gender_' . $r['gender'])) ?></span>
+                </span>
+                <span class="room-price">
+                    <span class="free"><?= e(t('search_free')) ?>: <?= (int) $r['free'] ?></span>
+                    &nbsp; <?= e(number_format((float) $r['price_per_night'], 0, '.', ' ')) ?> <?= e(t('som')) ?>
+                </span>
+            </div>
         <?php endforeach; ?>
-        <a class="btn secondary" href="<?= e(url('hostel.php?id=' . $h['id'] . '&check_in=' . urlencode($checkIn) . '&check_out=' . urlencode($checkOut))) ?>"><?= e(t('search_show')) ?></a>
-    </div>
+
+        <a class="btn" href="<?= e(url('hostel.php?id=' . $h['id'] . '&check_in=' . urlencode($checkIn) . '&check_out=' . urlencode($checkOut))) ?>"><?= e(t('search_show')) ?></a>
+    </article>
 <?php endforeach; ?>
 <?php require __DIR__ . '/../views/footer.php'; ?>

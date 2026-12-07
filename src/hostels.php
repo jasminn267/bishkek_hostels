@@ -48,9 +48,16 @@ function hostel_settings(int $hostelId): array
     ];
 }
 
-function hostel_photos(int $hostelId): array
+/**
+ * Фото хостела. $onlyVisible = true — без скрытых администратором по жалобе:
+ * так страницу видит гость. Владелец и администратор видят все.
+ */
+function hostel_photos(int $hostelId, bool $onlyVisible = false): array
 {
-    $stmt = db()->prepare('SELECT * FROM hostel_photos WHERE hostel_id = ? ORDER BY id');
+    $sql = 'SELECT * FROM hostel_photos WHERE hostel_id = ?'
+         . ($onlyVisible ? ' AND is_hidden = 0' : '')
+         . ' ORDER BY id';
+    $stmt = db()->prepare($sql);
     $stmt->execute([$hostelId]);
     return $stmt->fetchAll();
 }

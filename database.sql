@@ -93,6 +93,9 @@ CREATE TABLE hostel_photos (
     hostel_id INT NOT NULL,
     file_path VARCHAR(255) NOT NULL,
     caption VARCHAR(200) NULL,
+    -- is_hidden ставит администратор по жалобе: гостям фото не показывается,
+    -- но сама запись и решение по жалобе сохраняются
+    is_hidden TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (hostel_id) REFERENCES hostels(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -105,7 +108,9 @@ CREATE TABLE photo_reports (
     reason VARCHAR(500) NOT NULL,
     status ENUM('open','resolved') NOT NULL DEFAULT 'open',
     admin_decision VARCHAR(500) NULL,
+    admin_action ENUM('hidden','kept') NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    resolved_at TIMESTAMP NULL,
     FOREIGN KEY (photo_id) REFERENCES hostel_photos(id) ON DELETE CASCADE,
     FOREIGN KEY (reporter_user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

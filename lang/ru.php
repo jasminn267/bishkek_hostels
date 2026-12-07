@@ -350,4 +350,3 @@ return [
     'hero_search_btn'          => 'Найти места',
     'from_center_short'        => 'от центра',
 ];
-
