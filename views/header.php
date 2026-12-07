@@ -1,0 +1,61 @@
+<?php
+declare(strict_types=1);
+
+/** Общая шапка. Перед подключением должны быть вызваны start_session() и auth.php. */
+$owner = current_account('owner');
+$guest = current_account('user');
+$admin = current_account('admin');
+?>
+<!doctype html>
+<html lang="<?= e(current_lang()) ?>">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e(($pageTitle ?? '') !== '' ? $pageTitle . ' — ' : '') . e(t('site_name')) ?></title>
+    <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="<?= e(url('index.php')) ?>"><?= e(t('site_name')) ?></a>
+    <nav class="nav">
+        <a href="<?= e(url('search.php')) ?>"><?= e(t('nav_search')) ?></a>
+        <?php if ($owner): ?>
+            <a href="<?= e(url('dashboard.php')) ?>"><?= e(t('nav_dashboard')) ?></a>
+            <a href="<?= e(url('hostels.php')) ?>"><?= e(t('nav_hostels')) ?></a>
+            <a href="<?= e(url('profile.php')) ?>"><?= e(t('nav_profile')) ?></a>
+            <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
+                <?= csrf_field() ?>
+                <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
+            </form>
+        <?php elseif ($admin): ?>
+            <a href="<?= e(url('admin/index.php')) ?>"><?= e(t('nav_admin')) ?></a>
+            <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
+                <?= csrf_field() ?>
+                <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
+            </form>
+        <?php elseif ($guest): ?>
+            <a href="<?= e(url('bookings.php')) ?>"><?= e(t('nav_bookings')) ?></a>
+            <a href="<?= e(url('favorites.php')) ?>"><?= e(t('nav_favorites')) ?></a>
+            <a href="<?= e(url('account.php')) ?>"><?= e(t('nav_account')) ?></a>
+            <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
+                <?= csrf_field() ?>
+                <button type="submit" class="link"><?= e(t('nav_logout')) ?></button>
+            </form>
+        <?php else: ?>
+            <a href="<?= e(url('login.php')) ?>"><?= e(t('nav_login')) ?></a>
+            <a href="<?= e(url('register.php')) ?>"><?= e(t('nav_register')) ?></a>
+        <?php endif; ?>
+        <form method="get" action="<?= e(url('lang.php')) ?>" class="inline">
+            <select name="set" class="lang-select" aria-label="Language" onchange="this.form.submit()">
+                <?php foreach ($GLOBALS['APP_CONFIG']['allowed_langs'] as $code): ?>
+                    <option value="<?= e($code) ?>"<?= current_lang() === $code ? ' selected' : '' ?>><?= e($GLOBALS['APP_CONFIG']['lang_names'][$code]) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <noscript><button type="submit" class="link">OK</button></noscript>
+        </form>
+    </nav>
+</header>
+<main class="container">
+    <?php foreach (take_flashes() as $f): ?>
+        <div class="flash <?= e($f['type']) ?>"><?= e($f['message']) ?></div>
+    <?php endforeach; ?>
