@@ -110,7 +110,7 @@ function admin_resolved_photo_reports(int $limit = 20): array
             JOIN users u ON u.id = pr.reporter_user_id
             WHERE pr.status = 'resolved'
             ORDER BY pr.resolved_at DESC, pr.id DESC
-            LIMIT " . $limit;
+            LIMIT " . (int) $limit;   // приведение к числу: в строку запроса не попадёт ничего, кроме цифр
     return db()->query($sql)->fetchAll();
 }
 
