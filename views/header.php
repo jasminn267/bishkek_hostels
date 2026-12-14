@@ -23,11 +23,15 @@ function nav_current(string $file, string $here): string
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="<?= e(url('style.css')) ?>">
+    <link rel="icon" href="<?= e(url('favicon.svg')) ?>" type="image/svg+xml">
 </head>
 <body>
 <a class="skip-link" href="#main"><?= e(t('skip_to_content')) ?></a>
 <header class="top">
-    <a class="brand" href="<?= e(url('index.php')) ?>"><?= e(t('site_name')) ?></a>
+    <a class="brand" href="<?= e(url('index.php')) ?>">
+        <?php require __DIR__ . '/brand.php'; ?>
+        <span><?= e(t('site_name')) ?></span>
+    </a>
     <nav class="nav">
         <a href="<?= e(url('search.php')) ?>"<?= nav_current('search.php', $here) ?>><?= e(t('nav_search')) ?></a>
         <?php if ($owner): ?>
