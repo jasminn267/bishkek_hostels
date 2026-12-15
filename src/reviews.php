@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/notifications.php';
+
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/hostels.php';
 
@@ -206,6 +208,16 @@ function save_review(int $userId, int $stayId, array $in): array
         }
 
         $pdo->commit();
+
+        $ownerId = hostel_owner_id((int) $stay['hostel_id']);
+        if ($ownerId !== null) {
+            $average = count($scores) > 0 ? round(array_sum($scores) / count($scores), 1) : null;
+            notify('owner', $ownerId, 'review',
+                t('notif_new_review'),
+                sprintf('%s — %s', guest_name($userId), $average !== null ? $average . ' / 10' : ''),
+                'owner_reviews.php');
+        }
+
         return [$reviewId, []];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
@@ -295,8 +307,20 @@ function save_owner_reply(int $ownerId, int $reviewId, string $reply): bool
         return false;
     }
 
-    return $pdo->prepare('UPDATE reviews SET owner_reply = ? WHERE id = ?')
+    $saved = $pdo->prepare('UPDATE reviews SET owner_reply = ? WHERE id = ?')
         ->execute([$reply !== '' ? $reply : null, $reviewId]);
+
+    if ($saved && $reply !== '') {
+        $who = $pdo->prepare('SELECT rv.user_id, h.name FROM reviews rv
+                              JOIN hostels h ON h.id = rv.hostel_id WHERE rv.id = ?');
+        $who->execute([$reviewId]);
+        if ($row = $who->fetch()) {
+            notify('user', (int) $row['user_id'], 'reply',
+                t('notif_owner_reply'), (string) $row['name'], 'bookings.php');
+        }
+    }
+
+    return $saved;
 }
 
 /** Ответ владельца на отзыв гостя по id проживания. Null, если ответа нет. */

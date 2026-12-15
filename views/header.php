@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../src/notifications.php';
+
 /** Общая шапка. Перед подключением должны быть вызваны start_session() и auth.php. */
 $owner = current_account('owner');
 $guest = current_account('user');
@@ -33,10 +35,15 @@ function nav_current(string $file, string $here): string
         <span><?= e(t('site_name')) ?></span>
     </a>
     <nav class="nav">
+        <a href="<?= e(url('catalog.php')) ?>"<?= nav_current('catalog.php', $here) ?>><?= e(t('nav_catalog')) ?></a>
         <a href="<?= e(url('search.php')) ?>"<?= nav_current('search.php', $here) ?>><?= e(t('nav_search')) ?></a>
         <?php if ($owner): ?>
             <a href="<?= e(url('dashboard.php')) ?>"<?= nav_current('dashboard.php', $here) ?>><?= e(t('nav_dashboard')) ?></a>
             <a href="<?= e(url('hostels.php')) ?>"<?= nav_current('hostels.php', $here) ?>><?= e(t('nav_hostels')) ?></a>
+            <?php $unread = unread_count('owner', (int) $owner['id']); ?>
+            <a class="nav-bell" href="<?= e(url('notifications.php')) ?>"<?= nav_current('notifications.php', $here) ?>>
+                <?= e(t('nav_notifications')) ?><?php if ($unread > 0): ?><span class="badge"><?= (int) $unread ?></span><?php endif; ?>
+            </a>
             <a href="<?= e(url('profile.php')) ?>"<?= nav_current('profile.php', $here) ?>><?= e(t('nav_profile')) ?></a>
             <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
                 <?= csrf_field() ?>
@@ -51,6 +58,10 @@ function nav_current(string $file, string $here): string
         <?php elseif ($guest): ?>
             <a href="<?= e(url('bookings.php')) ?>"<?= nav_current('bookings.php', $here) ?>><?= e(t('nav_bookings')) ?></a>
             <a href="<?= e(url('favorites.php')) ?>"<?= nav_current('favorites.php', $here) ?>><?= e(t('nav_favorites')) ?></a>
+            <?php $unread = unread_count('user', (int) $guest['id']); ?>
+            <a class="nav-bell" href="<?= e(url('notifications.php')) ?>"<?= nav_current('notifications.php', $here) ?>>
+                <?= e(t('nav_notifications')) ?><?php if ($unread > 0): ?><span class="badge"><?= (int) $unread ?></span><?php endif; ?>
+            </a>
             <a href="<?= e(url('account.php')) ?>"<?= nav_current('account.php', $here) ?>><?= e(t('nav_account')) ?></a>
             <form method="post" action="<?= e(url('logout.php')) ?>" class="inline">
                 <?= csrf_field() ?>

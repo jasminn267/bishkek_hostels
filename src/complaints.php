@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/notifications.php';
+
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/hostels.php';
 
@@ -63,14 +65,18 @@ function resolve_photo_report(int $reportId, string $decision, string $comment):
     }
 
     $pdo = db();
-    $stmt = $pdo->prepare("SELECT photo_id FROM photo_reports WHERE id = ? AND status = 'open'");
+    $stmt = $pdo->prepare("SELECT pr.photo_id, p.hostel_id
+                           FROM photo_reports pr
+                           JOIN hostel_photos p ON p.id = pr.photo_id
+                           WHERE pr.id = ? AND pr.status = 'open'");
     $stmt->execute([$reportId]);
     $report = $stmt->fetch();
     if (!$report) {
         return false;
     }
-    $photoId = (int) $report['photo_id'];
-    $hide = $decision === 'hide';
+    $photoId  = (int) $report['photo_id'];
+    $hostelId = (int) $report['hostel_id'];
+    $hide     = $decision === 'hide';
 
     $pdo->beginTransaction();
     try {
@@ -87,6 +93,14 @@ function resolve_photo_report(int $reportId, string $decision, string $comment):
 
         $pdo->prepare('UPDATE hostel_photos SET is_hidden = ? WHERE id = ?')
             ->execute([$hide ? 1 : 0, $photoId]);
+
+        $ownerId = hostel_owner_id($hostelId);
+        if ($ownerId !== null) {
+            notify('owner', $ownerId, 'photo',
+                t('notif_photo_decision'),
+                $decision === 'hide' ? t('notif_photo_hidden') : t('notif_photo_kept'),
+                'hostels.php');
+        }
 
         $pdo->commit();
         return true;

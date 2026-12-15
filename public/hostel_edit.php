@@ -56,6 +56,7 @@ require __DIR__ . '/../views/header.php';
     <p><a class="btn secondary" href="<?= e(url('hostel_rooms.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('rooms_title')) ?></a>
         <a class="btn secondary" href="<?= e(url('owner_bookings.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('owner_bookings_title')) ?></a>
         <a class="btn secondary" href="<?= e(url('owner_reviews.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('owner_reviews_btn')) ?></a>
+        <a class="btn secondary" href="<?= e(url('owner_menu.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('menu_title')) ?></a>
         <a class="btn secondary" href="<?= e(url('owner_reports.php?hostel_id=' . (int) $hostel['id'])) ?>"><?= e(t('report_btn')) ?></a></p>
 <?php endif; ?>
 

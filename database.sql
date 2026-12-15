@@ -239,5 +239,34 @@ CREATE TABLE favorites (
 ) ENGINE=InnoDB;
 
 -- Тестовый администратор: admin@example.com / admin123 (сменить после первого входа)
+-- Меню питания хостела: что и почём можно поесть на месте.
+-- Владелец ведёт список сам, гость видит его на странице хостела.
+CREATE TABLE menu_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    hostel_id INT NOT NULL,
+    meal ENUM('breakfast','lunch','dinner','snack') NOT NULL DEFAULT 'breakfast',
+    name VARCHAR(120) NOT NULL,
+    description VARCHAR(300) NULL,
+    price DECIMAL(10,2) NOT NULL,
+    is_available TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (hostel_id) REFERENCES hostels(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Уведомления. Одна таблица на все роли: кому адресовано, определяют
+-- recipient_type и recipient_id. Так не нужно три похожие таблицы.
+CREATE TABLE notifications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    recipient_type ENUM('owner','user','admin') NOT NULL,
+    recipient_id INT NOT NULL,
+    kind ENUM('booking','cancel','review','reply','photo','verification') NOT NULL,
+    title VARCHAR(160) NOT NULL,
+    body VARCHAR(400) NULL,
+    link VARCHAR(200) NULL,
+    is_read TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_recipient (recipient_type, recipient_id, is_read)
+) ENGINE=InnoDB;
+
 INSERT INTO admins (email, password_hash, full_name) VALUES
 ('admin@example.com', '$2y$10$NxP09yj1eTx8nW2akZ7Uvu.mkrJmg.A3GsOvBR3AWDY9KIj5LQRqO', 'Администратор');

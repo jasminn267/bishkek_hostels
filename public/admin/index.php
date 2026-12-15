@@ -10,7 +10,8 @@ $pageTitle = t('admin_title');
 require __DIR__ . '/../../views/header.php';
 ?>
 <h1><?= e(t('admin_title')) ?></h1>
-<p><a class="btn secondary" href="<?= e(url('admin/photo_reports.php')) ?>"><?= e(t('admin_reports_link')) ?></a></p>
+<p><a class="btn" href="<?= e(url('admin/stats.php')) ?>"><?= e(t('stats_title')) ?></a>
+   <a class="btn secondary" href="<?= e(url('admin/photo_reports.php')) ?>"><?= e(t('admin_reports_link')) ?></a></p>
 
 <?php if ($queue === []): ?>
     <div class="card"><p><?= e(t('admin_queue_empty')) ?></p></div>

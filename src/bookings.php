@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/notifications.php';
+
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/hostels.php';
 require_once __DIR__ . '/rooms.php';
@@ -64,6 +66,16 @@ function create_booking(int $userId, int $hostelId, int $roomId, string $in, str
         }
 
         $pdo->commit();
+
+        // Владелец должен узнать о брони, не обновляя страницу вручную
+        $ownerId = hostel_owner_id($hostelId);
+        if ($ownerId !== null) {
+            notify('owner', $ownerId, 'booking',
+                t('notif_new_booking'),
+                sprintf('%s — %s, %s %s', $room['number'], guest_name($userId), $in, $out),
+                'owner_bookings.php');
+        }
+
         return [$bookingId, null];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
@@ -103,6 +115,14 @@ function cancel_booking(int $userId, int $bookingId): array
 
     db()->prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ? AND user_id = ?")
         ->execute([$bookingId, $userId]);
+
+    $ownerId = hostel_owner_id((int) $booking['hostel_id']);
+    if ($ownerId !== null) {
+        notify('owner', $ownerId, 'cancel',
+            t('notif_cancelled'),
+            sprintf('%s — %s, %s', guest_name($userId), $booking['check_in'], $booking['check_out']),
+            'owner_bookings.php');
+    }
 
     return [null, $fee];
 }

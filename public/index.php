@@ -3,16 +3,30 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../src/auth.php';
 require_once __DIR__ . '/../src/recommendations.php';
+require_once __DIR__ . '/../src/hostels.php';
 start_session();
 
 $owner = current_account('owner');
 $guest = current_account('user');
 $recs  = recommended_hostels($guest ? (int) $guest['id'] : null);
 
+// Три обложки для стопки снимков в шапке: берём из того, что уже показываем
+$heroShots = [];
+foreach ($recs as $h) {
+    $cover = hostel_cover((int) $h['id']);
+    if ($cover !== null) {
+        $heroShots[] = $cover;
+    }
+    if (count($heroShots) === 3) {
+        break;
+    }
+}
+
 $pageTitle = '';
 require __DIR__ . '/../views/header.php';
 ?>
-<section class="hero">
+<section class="hero<?= $heroShots !== [] ? ' with-shots' : '' ?>">
+    <div class="hero-text">
     <h1><?= e(t('hero_title')) ?></h1>
     <p><?= e(t('hero_sub')) ?></p>
 
@@ -33,6 +47,15 @@ require __DIR__ . '/../views/header.php';
         <li><?= e(t('trust_reviews')) ?></li>
         <li><?= e(t('trust_photos')) ?></li>
     </ul>
+    </div>
+
+    <?php if ($heroShots !== []): ?>
+        <div class="hero-shots" aria-hidden="true">
+            <?php foreach ($heroShots as $shot): ?>
+                <img src="<?= e(photo_url($shot)) ?>" alt="" loading="lazy">
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </section>
 
 <?php if ($owner): ?>

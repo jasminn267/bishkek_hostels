@@ -16,11 +16,11 @@ USE hostel;
 
 -- Владельцы: двое проверены, третий ждёт проверки администратором
 INSERT INTO owners (id, email, password_hash, full_name, phone, status) VALUES
-(1, 'owner@bishkek.kg', '$2y$10$EcSXHamo8lwuQNUC.bHvFOGGod4BOzyHLCjdfcGjwVg3TRsDTbpJi', 'Асанов Азамат Болотович', '0700111222', 'verified'),
-(2, 'owner2@bishkek.kg', '$2y$10$EcSXHamo8lwuQNUC.bHvFOGGod4BOzyHLCjdfcGjwVg3TRsDTbpJi', 'Садыкова Нуржамал Азизовна', '0555987654', 'verified'),
-(3, 'owner3@bishkek.kg', '$2y$10$EcSXHamo8lwuQNUC.bHvFOGGod4BOzyHLCjdfcGjwVg3TRsDTbpJi', 'Мырзаев Данияр Султанович', '0770445566', 'verified'),
-(4, 'owner4@bishkek.kg', '$2y$10$EcSXHamo8lwuQNUC.bHvFOGGod4BOzyHLCjdfcGjwVg3TRsDTbpJi', 'Бекболотова Гүлнара Эсенов', '0999334455', 'pending'),
-(5, 'owner5@bishkek.kg', '$2y$10$EcSXHamo8lwuQNUC.bHvFOGGod4BOzyHLCjdfcGjwVg3TRsDTbpJi', 'Турсунов Эржан Кубанычович', '0556778899', 'rejected');
+(1, 'owner@bishkek.kg', '$2y$10$1Cl.OzSuKTkPEYzyepYiWewKDhRrc769Rh/c7kGRVI/hfpZEpVyW6', 'Асанов Азамат Болотович', '0700111222', 'verified'),
+(2, 'owner2@bishkek.kg', '$2y$10$1Cl.OzSuKTkPEYzyepYiWewKDhRrc769Rh/c7kGRVI/hfpZEpVyW6', 'Садыкова Нуржамал Азизовна', '0555987654', 'verified'),
+(3, 'owner3@bishkek.kg', '$2y$10$1Cl.OzSuKTkPEYzyepYiWewKDhRrc769Rh/c7kGRVI/hfpZEpVyW6', 'Мырзаев Данияр Султанович', '0770445566', 'verified'),
+(4, 'owner4@bishkek.kg', '$2y$10$1Cl.OzSuKTkPEYzyepYiWewKDhRrc769Rh/c7kGRVI/hfpZEpVyW6', 'Бекболотова Гүлнара Эсенов', '0999334455', 'pending'),
+(5, 'owner5@bishkek.kg', '$2y$10$1Cl.OzSuKTkPEYzyepYiWewKDhRrc769Rh/c7kGRVI/hfpZEpVyW6', 'Турсунов Эржан Кубанычович', '0556778899', 'rejected');
 
 INSERT INTO owner_verifications (owner_id, document_path, status) VALUES
 (1, 'owners/1/demo-patent.pdf', 'verified'),
@@ -29,18 +29,18 @@ INSERT INTO owner_verifications (owner_id, document_path, status) VALUES
 
 -- Гости
 INSERT INTO users (id, email, password_hash, full_name, phone) VALUES
-(1, 'guest@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Жумабекова Айпери Нуркановна', '0555333444'),
-(2, 'guest2@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Токтосунов Бекзат Эрмекович', '0772555666'),
-(3, 'guest3@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Орозова Айгерим Канатовна', '0700778899'),
-(4, 'guest4@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Эрматов Нурсултан Маратович', '0999112233'),
-(5, 'guest5@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Касымова Элиза Бакытовна', '0557334455'),
-(6, 'guest6@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Абдырахманов Тилек Женишович', '0700220044'),
-(7, 'guest7@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Сатылганова Назик Асановна', '0773991100'),
-(8, 'guest8@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Кадыров Адилет Таалайбекович', '0555007788'),
-(9, 'guest9@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Исакова Жибек Маратовна', '0999445566'),
-(10, 'guest10@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Осмонов Бакыт Сейитбекович', '0702118833'),
-(11, 'guest11@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Алиева Чолпон Таттыбековна', '0558223377'),
-(12, 'guest12@bishkek.kg', '$2y$10$js/vvogs7Y6mOHOOmqcibusCYcMAZeYjJzItJLowekje5WPRMpBNy', 'Жакыпов Мирлан Кубатович', '0776554411');
+(1, 'guest@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Жумабекова Айпери Нуркановна', '0555333444'),
+(2, 'guest2@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Токтосунов Бекзат Эрмекович', '0772555666'),
+(3, 'guest3@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Орозова Айгерим Канатовна', '0700778899'),
+(4, 'guest4@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Эрматов Нурсултан Маратович', '0999112233'),
+(5, 'guest5@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Касымова Элиза Бакытовна', '0557334455'),
+(6, 'guest6@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Абдырахманов Тилек Женишович', '0700220044'),
+(7, 'guest7@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Сатылганова Назик Асановна', '0773991100'),
+(8, 'guest8@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Кадыров Адилет Таалайбекович', '0555007788'),
+(9, 'guest9@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Исакова Жибек Маратовна', '0999445566'),
+(10, 'guest10@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Осмонов Бакыт Сейитбекович', '0702118833'),
+(11, 'guest11@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Алиева Чолпон Таттыбековна', '0558223377'),
+(12, 'guest12@bishkek.kg', '$2y$10$cTlcQ6Am1I8ZtpynJG6UneK9u.u69VLWqxqsfauYIsk1ceApJ3K76', 'Жакыпов Мирлан Кубатович', '0776554411');
 
 -- Хостелы проверенных владельцев
 INSERT INTO hostels (id, owner_id, name, address, latitude, longitude, phone, description, is_published) VALUES
@@ -4911,6 +4911,108 @@ INSERT INTO photo_reports (id, photo_id, reporter_user_id, reason, status, admin
 
 -- Фото по жалобе №4 скрыто, но запись и решение сохранены
 UPDATE hostel_photos SET is_hidden = 1 WHERE id = 8;
+
+-- Меню питания: у каждого хостела свой набор блюд
+INSERT INTO menu_items (id, hostel_id, meal, name, description, price, is_available) VALUES
+(1, 1, 'breakfast', 'Чай с лимоном', 'Чайник на двоих', 61.00, 1),
+(2, 1, 'breakfast', 'Кофе', 'Растворимый или молотый', 86.00, 1),
+(3, 1, 'lunch', 'Лагман', 'Домашняя лапша с мясом и овощами', 296.00, 1),
+(4, 1, 'lunch', 'Плов', 'Порция с салатом из помидоров', 216.00, 1),
+(5, 1, 'lunch', 'Борщ', 'Со сметаной и хлебом', 173.00, 1),
+(6, 1, 'lunch', 'Манты, 5 штук', 'С говядиной и луком', 255.00, 1),
+(7, 2, 'lunch', 'Плов', 'Порция с салатом из помидоров', 274.00, 1),
+(8, 2, 'lunch', 'Борщ', 'Со сметаной и хлебом', 162.00, 1),
+(9, 2, 'lunch', 'Манты, 5 штук', 'С говядиной и луком', 240.00, 1),
+(10, 2, 'lunch', 'Шорпо', 'Суп на бараньем бульоне', 224.00, 1),
+(11, 2, 'lunch', 'Салат «Ачык-Чучук»', 'Помидоры, лук, зелень', 119.00, 1),
+(12, 2, 'dinner', 'Куурдак', 'Жареное мясо с картошкой', 319.00, 1),
+(13, 2, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 189.00, 1),
+(14, 3, 'lunch', 'Шорпо', 'Суп на бараньем бульоне', 211.00, 1),
+(15, 3, 'lunch', 'Салат «Ачык-Чучук»', 'Помидоры, лук, зелень', 112.00, 1),
+(16, 3, 'dinner', 'Куурдак', 'Жареное мясо с картошкой', 302.00, 1),
+(17, 3, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 239.00, 1),
+(18, 3, 'dinner', 'Суп с фрикадельками', 'Лёгкий, на вечер', 153.00, 1),
+(19, 3, 'dinner', 'Овощное рагу', 'Без мяса', 144.00, 1),
+(20, 3, 'snack', 'Самса', 'Слоёная, с мясом', 71.00, 1),
+(21, 3, 'snack', 'Боорсок', 'Порция на двоих', 54.00, 1),
+(22, 4, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 227.00, 1),
+(23, 4, 'dinner', 'Суп с фрикадельками', 'Лёгкий, на вечер', 194.00, 1),
+(24, 4, 'dinner', 'Овощное рагу', 'Без мяса', 135.00, 1),
+(25, 4, 'snack', 'Самса', 'Слоёная, с мясом', 67.00, 1),
+(26, 4, 'snack', 'Боорсок', 'Порция на двоих', 51.00, 1),
+(27, 4, 'snack', 'Йогурт', 'Домашний, с мёдом', 97.00, 1),
+(28, 4, 'snack', 'Фрукты по сезону', 'Тарелка', 137.00, 1),
+(29, 4, 'breakfast', 'Каша с маслом', 'Овсяная или рисовая, подаётся с чаем', 81.00, 0),
+(30, 4, 'breakfast', 'Яичница из двух яиц', 'С хлебом и зеленью', 115.00, 1),
+(31, 5, 'snack', 'Самса', 'Слоёная, с мясом', 63.00, 1),
+(32, 5, 'snack', 'Боорсок', 'Порция на двоих', 48.00, 1),
+(33, 5, 'snack', 'Йогурт', 'Домашний, с мёдом', 92.00, 1),
+(34, 5, 'snack', 'Фрукты по сезону', 'Тарелка', 130.00, 1),
+(35, 5, 'breakfast', 'Каша с маслом', 'Овсяная или рисовая, подаётся с чаем', 103.00, 1),
+(36, 6, 'snack', 'Фрукты по сезону', 'Тарелка', 122.00, 1),
+(37, 6, 'breakfast', 'Каша с маслом', 'Овсяная или рисовая, подаётся с чаем', 97.00, 1),
+(38, 6, 'breakfast', 'Яичница из двух яиц', 'С хлебом и зеленью', 137.00, 1),
+(39, 6, 'breakfast', 'Блины со сметаной', 'Четыре штуки', 126.00, 1),
+(40, 6, 'breakfast', 'Чай с лимоном', 'Чайник на двоих', 58.00, 1),
+(41, 6, 'breakfast', 'Кофе', 'Растворимый или молотый', 82.00, 0),
+(42, 7, 'breakfast', 'Блины со сметаной', 'Четыре штуки', 160.00, 1),
+(43, 7, 'breakfast', 'Чай с лимоном', 'Чайник на двоих', 54.00, 1),
+(44, 7, 'breakfast', 'Кофе', 'Растворимый или молотый', 77.00, 1),
+(45, 7, 'lunch', 'Лагман', 'Домашняя лапша с мясом и овощами', 265.00, 1),
+(46, 7, 'lunch', 'Плов', 'Порция с салатом из помидоров', 259.00, 0),
+(47, 7, 'lunch', 'Борщ', 'Со сметаной и хлебом', 205.00, 1),
+(48, 7, 'lunch', 'Манты, 5 штук', 'С говядиной и луком', 225.00, 1),
+(49, 8, 'lunch', 'Лагман', 'Домашняя лапша с мясом и овощами', 250.00, 1),
+(50, 8, 'lunch', 'Плов', 'Порция с салатом из помидоров', 245.00, 1),
+(51, 8, 'lunch', 'Борщ', 'Со сметаной и хлебом', 194.00, 1),
+(52, 8, 'lunch', 'Манты, 5 штук', 'С говядиной и луком', 285.00, 0),
+(53, 8, 'lunch', 'Шорпо', 'Суп на бараньем бульоне', 198.00, 1),
+(54, 8, 'lunch', 'Салат «Ачык-Чучук»', 'Помидоры, лук, зелень', 106.00, 1),
+(55, 8, 'dinner', 'Куурдак', 'Жареное мясо с картошкой', 286.00, 1),
+(56, 8, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 227.00, 1),
+(57, 9, 'lunch', 'Манты, 5 штук', 'С говядиной и луком', 270.00, 1),
+(58, 9, 'lunch', 'Шорпо', 'Суп на бараньем бульоне', 251.00, 1),
+(59, 9, 'lunch', 'Салат «Ачык-Чучук»', 'Помидоры, лук, зелень', 99.00, 0),
+(60, 9, 'dinner', 'Куурдак', 'Жареное мясо с картошкой', 269.00, 1),
+(61, 9, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 214.00, 1),
+(62, 9, 'dinner', 'Суп с фрикадельками', 'Лёгкий, на вечер', 184.00, 1),
+(63, 9, 'dinner', 'Овощное рагу', 'Без мяса', 171.00, 1),
+(64, 9, 'snack', 'Самса', 'Слоёная, с мясом', 63.00, 1),
+(65, 9, 'snack', 'Боорсок', 'Порция на двоих', 48.00, 1),
+(66, 10, 'dinner', 'Куурдак', 'Жареное мясо с картошкой', 252.00, 1),
+(67, 10, 'dinner', 'Гречка с котлетой', 'Домашняя котлета', 202.00, 0),
+(68, 10, 'dinner', 'Суп с фрикадельками', 'Лёгкий, на вечер', 173.00, 1),
+(69, 10, 'dinner', 'Овощное рагу', 'Без мяса', 162.00, 1),
+(70, 10, 'snack', 'Самса', 'Слоёная, с мясом', 80.00, 1),
+(71, 11, 'dinner', 'Овощное рагу', 'Без мяса', 153.00, 0),
+(72, 11, 'snack', 'Самса', 'Слоёная, с мясом', 76.00, 1),
+(73, 11, 'snack', 'Боорсок', 'Порция на двоих', 57.00, 1),
+(74, 11, 'snack', 'Йогурт', 'Домашний, с мёдом', 81.00, 1),
+(75, 11, 'snack', 'Фрукты по сезону', 'Тарелка', 115.00, 1),
+(76, 11, 'breakfast', 'Каша с маслом', 'Овсяная или рисовая, подаётся с чаем', 92.00, 1),
+(77, 12, 'snack', 'Йогурт', 'Домашний, с мёдом', 103.00, 1),
+(78, 12, 'snack', 'Фрукты по сезону', 'Тарелка', 108.00, 1),
+(79, 12, 'breakfast', 'Каша с маслом', 'Овсяная или рисовая, подаётся с чаем', 86.00, 1),
+(80, 12, 'breakfast', 'Яичница из двух яиц', 'С хлебом и зеленью', 122.00, 1),
+(81, 12, 'breakfast', 'Блины со сметаной', 'Четыре штуки', 151.00, 1),
+(82, 12, 'breakfast', 'Чай с лимоном', 'Чайник на двоих', 68.00, 1),
+(83, 12, 'breakfast', 'Кофе', 'Растворимый или молотый', 72.00, 1);
+
+-- Уведомления: часть непрочитана, поэтому в шапке виден значок
+INSERT INTO notifications (id, recipient_type, recipient_id, kind, title, body, link, is_read, created_at) VALUES
+(1, 'owner', 1, 'booking', 'Новая бронь', '101 — Токтосунов Бекзат Эрмекович, 3 ночи', 'owner_bookings.php', 0, CURDATE() - INTERVAL 0 DAY),
+(2, 'owner', 1, 'review', 'Новый отзыв', 'Орозова Айгерим Канатовна — 8.7 / 10', 'owner_reviews.php', 0, CURDATE() - INTERVAL 0 DAY),
+(3, 'owner', 1, 'cancel', 'Бронь отменена', 'Эрматов Нурсултан Маратович, заезд через 6 дней', 'owner_bookings.php', 0, CURDATE() - INTERVAL 1 DAY),
+(4, 'owner', 1, 'booking', 'Новая бронь', '201 — Касымова Элиза Бакытовна, 2 ночи', 'owner_bookings.php', 1, CURDATE() - INTERVAL 2 DAY),
+(5, 'owner', 1, 'photo', 'Решение по жалобе на фото', 'Фотография оставлена', 'hostels.php', 1, CURDATE() - INTERVAL 9 DAY),
+(6, 'owner', 2, 'booking', 'Новая бронь', 'G1 — Абдырахманов Тилек Женишович, 4 ночи', 'owner_bookings.php', 0, CURDATE() - INTERVAL 0 DAY),
+(7, 'owner', 2, 'review', 'Новый отзыв', 'Сатылганова Назик Асановна — 9.0 / 10', 'owner_reviews.php', 1, CURDATE() - INTERVAL 3 DAY),
+(8, 'owner', 2, 'photo', 'Решение по жалобе на фото', 'Фотография скрыта от гостей', 'hostels.php', 0, CURDATE() - INTERVAL 4 DAY),
+(9, 'owner', 3, 'booking', 'Новая бронь', '1 — Жакыпов Мирлан Кубатович, 3 ночи', 'owner_bookings.php', 0, CURDATE() - INTERVAL 1 DAY),
+(10, 'user', 1, 'reply', 'Владелец ответил на ваш отзыв', 'Хостел Ала-Тоо', 'bookings.php', 0, CURDATE() - INTERVAL 0 DAY),
+(11, 'user', 1, 'reply', 'Владелец ответил на ваш отзыв', 'Хостел Селкинчек', 'bookings.php', 1, CURDATE() - INTERVAL 5 DAY),
+(12, 'user', 3, 'reply', 'Владелец ответил на ваш отзыв', 'Хостел Боз-Үй', 'bookings.php', 0, CURDATE() - INTERVAL 2 DAY),
+(13, 'user', 4, 'reply', 'Владелец ответил на ваш отзыв', 'Хостел Асанбай', 'bookings.php', 1, CURDATE() - INTERVAL 7 DAY);
 
 -- Избранное: нужно, чтобы рекомендации стали персональными
 INSERT INTO favorites (user_id, hostel_id) VALUES

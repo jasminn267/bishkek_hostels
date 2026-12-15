@@ -63,6 +63,20 @@ function hostel_photos(int $hostelId, bool $onlyVisible = false): array
 }
 
 /** Адрес фото для показа в браузере. Папка uploads лежит рядом с public. */
+/**
+ * Обложка хостела — первая не скрытая фотография.
+ * Нужна карточкам в поиске и на главной; если фото нет, вернёт null.
+ */
+function hostel_cover(int $hostelId): ?string
+{
+    $stmt = db()->prepare('SELECT file_path FROM hostel_photos
+                           WHERE hostel_id = ? AND is_hidden = 0
+                           ORDER BY id LIMIT 1');
+    $stmt->execute([$hostelId]);
+    $path = $stmt->fetchColumn();
+    return $path === false || $path === null ? null : (string) $path;
+}
+
 function photo_url(string $filePath): string
 {
     $root = dirname(rtrim($GLOBALS['APP_CONFIG']['base_url'], '/'));
@@ -233,4 +247,36 @@ function delete_hostel_photo(int $ownerId, int $hostelId, int $photoId): bool
         unlink($path);
     }
     return true;
+}
+
+/**
+ * Каталог: все опубликованные хостелы проверенных владельцев.
+ * Даты не нужны — это витрина, а не поиск свободных мест.
+ * $sort: 'rating' (по умолчанию), 'price', 'name'.
+ */
+function catalog_hostels(string $sort = 'rating'): array
+{
+    $orders = [
+        'price'  => 'min_price IS NULL, min_price ASC',
+        'name'   => 'h.name ASC',
+        'rating' => 'overall IS NULL, overall DESC, reviews DESC',
+    ];
+    $order = isset($orders[$sort]) ? $orders[$sort] : $orders['rating'];
+
+    $sql = "
+        SELECT h.id, h.name, h.address, h.phone, h.description,
+               (SELECT AVG(rs.score) FROM reviews r
+                  JOIN review_scores rs ON rs.review_id = r.id
+                 WHERE r.hostel_id = h.id) AS overall,
+               (SELECT COUNT(*) FROM reviews r WHERE r.hostel_id = h.id) AS reviews,
+               (SELECT MIN(rm.price_per_night) FROM rooms rm WHERE rm.hostel_id = h.id) AS min_price,
+               (SELECT SUM(CASE WHEN rm.type = 'dorm' THEN rm.beds ELSE 1 END)
+                  FROM rooms rm WHERE rm.hostel_id = h.id) AS beds
+        FROM hostels h
+        JOIN owners o ON o.id = h.owner_id
+        WHERE h.is_published = 1 AND o.status = 'verified'
+        ORDER BY $order
+    ";
+    // Порядок сортировки выбирается из списка выше, в запрос не попадает ввод пользователя
+    return db()->query($sql)->fetchAll();
 }
